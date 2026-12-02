@@ -7,7 +7,9 @@ using System;
 public class Program
 {
     public static void Main()
+
     {
+        FarmTester.Run();
         NodeList<Animal> farm = new NodeList<Animal>();
         farm.AddLast(new Horse("Boxer", "brown", 950));
         farm.AddLast(new Raven("Moses", "black", 1));
