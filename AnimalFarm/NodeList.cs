@@ -1,6 +1,6 @@
 
-
-public class NodeList<T>
+ 
+public class NodeList<T> : IIasaList<T>
 {
     public Node<T> firstNode;
 
