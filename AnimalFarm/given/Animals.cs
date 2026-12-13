@@ -1,4 +1,5 @@
 // Animal Farm - the animals. Given. Do not change this file.
+// New here: every animal knows how to join the feeding line.
 #nullable disable   // ignore this line
 
 public abstract class Animal
@@ -21,14 +22,14 @@ public abstract class Animal
     public abstract int Legs();
     public abstract string Sound();
 
-    public override string ToString() { return this.name; }
-}
+    // A polite animal goes to the end of the line.
+    // An animal with other manners overrides this.
+    public virtual void JoinLine(IIasaQueue<Animal> line)
+    {
+        line.Insert(this);
+    }
 
-public class Pig : Animal
-{
-    public Pig(string name, string color, int weight) : base(name, color, weight) { }
-    public override int Legs() { return 4; }
-    public override string Sound() { return "Oink"; }
+    public override string ToString() { return this.name; }
 }
 
 public class Horse : Animal
