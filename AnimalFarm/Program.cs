@@ -4,15 +4,37 @@
 
 using System;
 
-public class Program
+using System;
+using AnimalFarm;
+
+public static class Program
 {
     public static void Main()
-
     {
-        AIStackQueueTester.RunAll();
-        NodeList<Animal> farm = new NodeList<Animal>();
-        farm.AddLast(new Horse("Boxer", "brown", 950));
-        farm.AddLast(new Raven("Moses", "black", 1));
-        Console.WriteLine(farm);
+        Animal[] morningA =
+        {
+            new Horse("Boxer", "Brown", 500),
+            new Pig.Sheep("Dolly", "White", 80),
+            new Pig("Squealer", "Pink", 110),
+            new Pig.Napoleon()
+        };
+
+        Animal[] morningB =
+        {
+            new Horse("Boxer", "Brown", 500),
+            new Pig.Napoleon(),
+            new Pig.Sheep("Dolly", "White", 80),
+            new Pig("Squealer", "Pink", 110)
+        };
+
+        Console.WriteLine("=== Morning A ===");
+        IIasaQueue<Animal> lineA = new ListQueue<Animal>(new NodeList<Animal>());
+        Feeder.ChowTime(morningA, lineA);
+
+        Console.WriteLine();
+
+        Console.WriteLine("=== Morning B ===");
+        IIasaQueue<Animal> lineB = new ListQueue<Animal>(new NodeList<Animal>());
+        Feeder.ChowTime(morningB, lineB);
     }
 }
