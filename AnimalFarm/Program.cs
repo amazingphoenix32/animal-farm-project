@@ -12,16 +12,16 @@ public static class Program
         Animal[] morningA =
         {
             new Horse("Boxer", "Brown", 500),
-            new Pig.Sheep("Dolly", "White", 80),
+            new Sheep("Dolly", "White", 80),
             new Pig("Squealer", "Pink", 110),
-            new Pig.Napoleon()
+            new Napoleon()
         };
 
         Animal[] morningB =
         {
             new Horse("Boxer", "Brown", 500),
-            new Pig.Napoleon(),
-            new Pig.Sheep("Dolly", "White", 80),
+            new Napoleon(),
+            new Sheep("Dolly", "White", 80),
             new Pig("Squealer", "Pink", 110)
         };
 
@@ -38,9 +38,9 @@ public static class Program
         Animal[] cowTest =
         {
             new Horse("Fat Boxer", "Brown", 650),
-            new Pig.Sheep("Skinny Dolly", "White", 200),
+            new Sheep("Skinny Dolly", "White", 200),
             new Horse("Fat Snowball", "White", 650),
-            new Pig.Cow("Bessie (500)", "Black", 500)
+            new Cow("Bessie (500)", "Black", 500)
         };
         RunScenario("Cow (500) vs Fat (650) & Skinny (200)", cowTest);
 
@@ -48,8 +48,8 @@ public static class Program
         Animal[] cowLightestTest =
         {
             new Horse("Fat Boxer", "Brown", 650),
-            new Pig.Sheep("Fat Dolly", "White", 400),
-            new Pig.Cow("Bessie (250)", "Black", 250)
+            new Sheep("Fat Dolly", "White", 400),
+            new Cow("Bessie (250)", "Black", 250)
         };
         RunScenario("Cow (250) lighter than everyone", cowLightestTest);
 
@@ -57,9 +57,9 @@ public static class Program
         Animal[] madCowMixedTest =
         {
             new Horse("Fat Boxer", "Brown", 650),
-            new Pig.Sheep("Skinny Dolly", "White", 150),
-            new Pig.Cow("Fat Clover", "Black", 700),
-            new Pig.MadCow("MadOne (500)", "Spotted", 500)
+            new Sheep("Skinny Dolly", "White", 150),
+            new Cow("Fat Clover", "Black", 700),
+            new MadCow("MadOne (500)", "Spotted", 500)
         };
         RunScenario("MadCow (500) with Fat & Skinny animals", madCowMixedTest);
 
@@ -67,8 +67,8 @@ public static class Program
         Animal[] madCowHeaviestTest =
         {
             new Horse("Skinny Boxer", "Brown", 500),
-            new Pig.Sheep("Skinny Dolly", "White", 120),
-            new Pig.MadCow("ApexMad (800)", "Black", 800)
+            new Sheep("Skinny Dolly", "White", 120),
+            new MadCow("ApexMad (800)", "Black", 800)
         };
         RunScenario("MadCow (800) heavier than everyone", madCowHeaviestTest);
     }

@@ -1,13 +1,15 @@
 namespace AnimalFarm;
-
+ 
+using AnimalFarm;
 public class Pig : Animal
 {
     public Pig(string name, string color, int weight) : base(name, color, weight)
     {
     }
 
-    public override void JoinLine(IIasaQueue<Animal> Line)
-    {   bool placeTaken = false;
+    public void JoinLine(IIasaQueue<Animal> Line)
+    {
+        bool placeTaken = false;
         bool pigSpotted = false;
         ListQueue<Animal> tempLine = new ListQueue<Animal>(new NodeList<Animal>());
         if (Line.IsEmpty())
@@ -16,18 +18,19 @@ public class Pig : Animal
             placeTaken = true;
 
         }
-        
+
         if (!(Line.Head() is Pig))
         {
             tempLine.Insert(this);
             placeTaken = true;
         }
+
         while (!Line.IsEmpty())
         {
             if (Line.Head() is Pig)
             {
                 pigSpotted = true;
-                
+
             }
 
             if (pigSpotted == true && !(Line.Head() is Pig) && !placeTaken)
@@ -41,20 +44,25 @@ public class Pig : Animal
 
         if (!placeTaken)
         {
-            if(pigSpotted)
+            if (pigSpotted)
             {
                 tempLine.Insert(this);
             }
-            else{ Line.Insert(this);}
+            else
+            {
+                Line.Insert(this);
+            }
+
             placeTaken = true;
         }
+
         while (!tempLine.IsEmpty())
         {
             Line.Insert(tempLine.Remove());
         }
-        
+
     }
-    
+
 
     public override int Legs()
     {
@@ -65,8 +73,9 @@ public class Pig : Animal
     {
         return "Oink";
     }
-    
-    public class Sheep : Animal
+}
+
+public class Sheep : Animal
     {
         public Sheep(string name, string color, int weight) : base(name, color, weight) { }
         public override int Legs() { return 4; }
@@ -80,7 +89,7 @@ public class Pig : Animal
         public override int Legs() { return 4; }
         public override string Sound() { return "Woof"; }
 
-        public override void JoinLine(IIasaQueue<Animal> Line)
+        public void JoinLine(IIasaQueue<Animal> Line)
         {
 
             ListQueue<Animal> countLine = new ListQueue<Animal>(new NodeList<Animal>());
