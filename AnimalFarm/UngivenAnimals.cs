@@ -7,7 +7,7 @@ public class Pig : Animal
     {
     }
 
-    public void JoinLine(IIasaQueue<Animal> Line)
+    public override void JoinLine(IIasaQueue<Animal> Line)
     {
         bool placeTaken = false;
         bool pigSpotted = false;
@@ -232,4 +232,4 @@ public class Sheep : Animal
         }
    
     }
-}
+
