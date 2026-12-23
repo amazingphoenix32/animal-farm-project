@@ -17,7 +17,7 @@ public class Pig : Animal
         {   ListQueue<Animal> kingLine = new ListQueue<Animal>(new NodeList<Animal>());
             //put da pig in
             kingLine.Insert(this);
-            for (int i = 0; Line.Head()!=null; i++)
+            for (int i = 0; !Line.IsEmpty(); i++)
             {
                 kingLine.Insert(Line.Remove());
             }
@@ -25,8 +25,8 @@ public class Pig : Animal
             
         
             //put everything back
-        
-            while (kingLine.Head() != null)
+
+            while (!kingLine.IsEmpty())
             {
                 Line.Insert(kingLine.Remove());
             
@@ -35,7 +35,7 @@ public class Pig : Animal
             return;
         }
         //shove all the animals into a temporary line and when we reach the last pig we shove our pig in
-        for (int i = 0; Line.Head()!=null; i++)
+        for (int i = 0; !Line.IsEmpty(); i++)
         {
             tempLine.Insert(Line.Remove());
             if (i == lastPig)
@@ -46,7 +46,7 @@ public class Pig : Animal
         
         //put everything back
         
-        while (tempLine.Head() != null)
+        while (!tempLine.IsEmpty())
         {
             Line.Insert(tempLine.Remove());
             
@@ -63,7 +63,7 @@ public class Pig : Animal
         int count = 0;
         int pigIndex = -1;
         
-        while (Line.Head() != null)
+        while (!Line.IsEmpty())
         {
                 if (Line.Head() is Pig)
                 {
@@ -77,7 +77,7 @@ public class Pig : Animal
         
         //put everything back
         
-        while (tempLine.Head() != null)
+        while (!tempLine.IsEmpty())
         {
             Line.Insert(tempLine.Remove());
             
@@ -131,7 +131,7 @@ public class Dog : Animal
         //counting the amount of animals in the queue:
         ListQueue<Animal> countline = new ListQueue<Animal>(new NodeList<Animal>());
         int queueLength = 0;
-        while (Line.Head() != null)
+        while (!Line.IsEmpty())
         {
             //takes a node outta the original line and puts it in the count line
             countline.Insert(Line.Remove());
