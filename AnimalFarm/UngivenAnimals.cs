@@ -207,12 +207,15 @@ public class Sheep : Animal
 
     public class MadCow : Cow
     {
-        public MadCow(string name, string color, int weight) : base(name, color, weight){}
+        public MadCow(string name, string color, int weight) : base(name, color, weight)
+        {
+        }
+
         public override void JoinLine(IIasaQueue<Animal> Line)
 
         {
             bool placeTaken = false;
-            
+
             ListQueue<Animal> countLine = new ListQueue<Animal>(new NodeList<Animal>());
             int count = 0;
             int lastCowPlace = -999;
@@ -221,11 +224,12 @@ public class Sheep : Animal
                 Line.Insert(this);
                 return;
             }
+
             while (!Line.IsEmpty())
             {
                 countLine.Insert(Line.Remove());
                 count++;
-                if (!Line.IsEmpty()&&Line.Head().GetWeight() > this.GetWeight())
+                if (!Line.IsEmpty() && Line.Head().GetWeight() > this.GetWeight())
                 {
                     lastCowPlace = count;
                 }
@@ -250,6 +254,8 @@ public class Sheep : Animal
             }
 
         }
-   
+
     }
+    }
+    
 
