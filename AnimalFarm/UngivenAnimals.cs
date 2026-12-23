@@ -107,36 +107,49 @@ public class Sheep : Animal
         
         
     }
-    public class Dog : Animal
+
+public class Dog : Animal
+{
+    public Dog(string name, string color, int weight) : base(name, color, weight)
     {
-        public Dog(string name, string color, int weight) : base(name, color, weight) { }
-        public override int Legs() { return 4; }
-        public override string Sound() { return "Woof"; }
-
-        public override void JoinLine(IIasaQueue<Animal> Line)
-        {
-            // Removing the last animal in line
-            
-            //counting the amount of animals in the queue:
-            ListQueue<Animal> countline = new ListQueue<Animal>(new NodeList<Animal>());
-            int queueLength = 0;
-            while (Line.Head() != null)
-            {   //takes a node outta the original line and puts it in the count line
-                countline.Insert(Line.Remove());
-                queueLength++;
-            }
-            
-            //Reinserting all animals but the last into the original Line
-            for (int i = 1; i < queueLength; i++)
-            {
-                Line.Insert(countline.Remove());
-            }
-
-            base.JoinLine(Line);
-            
     }
-    
-    public class Napoleon : Pig
+
+    public override int Legs()
+    {
+        return 4;
+    }
+
+    public override string Sound()
+    {
+        return "Woof";
+    }
+
+    public override void JoinLine(IIasaQueue<Animal> Line)
+    {
+        // Removing the last animal in line
+
+        //counting the amount of animals in the queue:
+        ListQueue<Animal> countline = new ListQueue<Animal>(new NodeList<Animal>());
+        int queueLength = 0;
+        while (Line.Head() != null)
+        {
+            //takes a node outta the original line and puts it in the count line
+            countline.Insert(Line.Remove());
+            queueLength++;
+        }
+
+        //Reinserting all animals but the last into the original Line
+        for (int i = 1; i < queueLength; i++)
+        {
+            Line.Insert(countline.Remove());
+        }
+
+        base.JoinLine(Line);
+
+    }
+}
+
+public class Napoleon : Pig
     {
 
         public Napoleon() : base("Napoleon", "Black and white", 152)
@@ -256,6 +269,6 @@ public class Sheep : Animal
         }
 
     }
-    }
+    
     
 
