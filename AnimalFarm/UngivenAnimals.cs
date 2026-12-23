@@ -9,58 +9,82 @@ public class Pig : Animal
 
     public override void JoinLine(IIasaQueue<Animal> Line)
     {
-        bool placeTaken = false;
-        bool pigSpotted = false;
         ListQueue<Animal> tempLine = new ListQueue<Animal>(new NodeList<Animal>());
-        if (Line.IsEmpty())
-        {
-            Line.Insert(this);
-            placeTaken = true;
-
-        }
-
-        if (!(Line.Head() is Pig))
-        {
-            tempLine.Insert(this);
-            placeTaken = true;
-        }
-
-        while (!Line.IsEmpty())
-        {
-            if (Line.Head() is Pig)
+        int lastPig = findLastPigIndex(Line);
+        
+        //In case there are no pigs, pig goes in front
+        if (lastPig == -1)
+        {   ListQueue<Animal> kingLine = new ListQueue<Animal>(new NodeList<Animal>());
+            //put da pig in
+            kingLine.Insert(this);
+            for (int i = 0; Line.Head()!=null; i++)
             {
-                pigSpotted = true;
-
+                kingLine.Insert(Line.Remove());
+            }
+            
+            
+        
+            //put everything back
+        
+            while (kingLine.Head() != null)
+            {
+                Line.Insert(kingLine.Remove());
+            
             }
 
-            if (pigSpotted == true && !(Line.Head() is Pig) && !placeTaken)
-            {
-                tempLine.Insert(this);
-                placeTaken = true;
-            }
-
+            return;
+        }
+        //shove all the animals into a temporary line and when we reach the last pig we shove our pig in
+        for (int i = 0; Line.Head()!=null; i++)
+        {
             tempLine.Insert(Line.Remove());
-        }
-
-        if (!placeTaken)
-        {
-            if (pigSpotted)
+            if (i == lastPig)
             {
                 tempLine.Insert(this);
             }
-            else
-            {
-                Line.Insert(this);
-            }
-
-            placeTaken = true;
         }
-
-        while (!tempLine.IsEmpty())
+        
+        //put everything back
+        
+        while (tempLine.Head() != null)
         {
             Line.Insert(tempLine.Remove());
+            
         }
 
+    }
+
+    public int findLastPigIndex(IIasaQueue<Animal> Line)
+    {
+        ListQueue<Animal> tempLine = new ListQueue<Animal>(new NodeList<Animal>());
+        //loop over the entire queue until we find the very last pig and then return where it was
+        
+        
+        int count = 0;
+        int pigIndex = -1;
+        
+        while (Line.Head() != null)
+        {
+                if (Line.Head() is Pig)
+                {
+                    pigIndex = count;
+                }
+            
+            tempLine.Insert(Line.Remove());
+            count++;
+            
+        } 
+        
+        //put everything back
+        
+        while (tempLine.Head() != null)
+        {
+            Line.Insert(tempLine.Remove());
+            
+        }
+        
+        //return the index
+        return pigIndex;
     }
 
 
@@ -89,31 +113,27 @@ public class Sheep : Animal
         public override int Legs() { return 4; }
         public override string Sound() { return "Woof"; }
 
-        public void JoinLine(IIasaQueue<Animal> Line)
+        public override void JoinLine(IIasaQueue<Animal> Line)
         {
-
-            ListQueue<Animal> countLine = new ListQueue<Animal>(new NodeList<Animal>());
-            int count = 0;
-            if (Line.IsEmpty())
-            {
-                Line.Insert(this);
-                return;
+            // Removing the last animal in line
+            
+            //counting the amount of animals in the queue:
+            ListQueue<Animal> countline = new ListQueue<Animal>(new NodeList<Animal>());
+            int queueLength = 0;
+            while (Line.Head() != null)
+            {   //takes a node outta the original line and puts it in the count line
+                countline.Insert(Line.Remove());
+                queueLength++;
             }
-            while (!Line.IsEmpty())
+            
+            //Reinserting all animals but the last into the original Line
+            for (int i = 1; i < queueLength; i++)
             {
-                countLine.Insert(Line.Remove());
-                count++;
-            }
-
-            int count2 = 0;
-            while (count2<count)
-            {
-                Line.Insert(countLine.Remove());
+                Line.Insert(countline.Remove());
             }
 
-            Line.Insert(this);
-        }
-        
+            base.JoinLine(Line);
+            
     }
     
     public class Napoleon : Pig
