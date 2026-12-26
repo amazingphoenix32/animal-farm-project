@@ -1,3 +1,3 @@
 1. 
-A. One call of AddLast 
-B. two, if you call AddFirst once and AddLast once and the array is a length of at least 2.
+A.  After 1 call of AddFirst and 99 calls of AddLast (or 100 calls of AddLast if we never called AddFirst)
+B. 100 if you call AddFirst and AddLast 99 times or if you call AddLast 100 times

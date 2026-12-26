@@ -2,75 +2,83 @@ namespace AnimalFarm.array_list;
 
 public class NaiveArrayList<T> : IIasaList<T>
 {
-    private T[] arr;
+    protected T[] arr;
+    protected int head;
+    protected int count;
 
     public NaiveArrayList(int capacity)
     {
         arr = new T[capacity];
+        head = 0; 
+        count = 0;
     }
+
+    protected virtual int Cell(int k) { return head + k; }
+
+    public int Length() { return count; }
+    public T GetFirst()
+    {
+        return arr[Cell(0)];
+    }
+
+    public T GetLast()
+    {
+        return arr[Cell(count - 1)];
+    }
+
+    public void AddFirst(T x)
+    {
+        int i = Cell(-1);
+        if (!HasRoom(i))
+            throw new Exception("AddFirst failed. Not enough room");
+        arr[i] = x;
+        head = i;
+        count++;
+    }
+
+    public void AddLast(T x)
+    {
+        int i = Cell(count);
+        if (!HasRoom(i))
+            throw new Exception("AddLast failed. Not enough room");
+        arr[i] = x;
+        count++;
+    }
+
+    public T RemoveFirst()
+    {
+        T first = arr[Cell(0)];
+        head = Cell(1);
+        count -= 1;
+        return first;
+    }
+
+    public T RemoveLast()
+    {
+        T last = arr[Cell(count - 1)];
+        count -= 1;
         
-        
-    public virtual bool IsEmpty()
-    {
-        return (arr.Length == 0)||(arr==null);
+        return last;
     }
 
-    public virtual int Length()
+    public bool IsContains(T x)
     {
-        return (arr.Length);
-    }
-
-    public virtual T GetFirst()
-    {
-        return (arr[0]);
-    }
-
-    public  virtual T GetLast()
-    {
-        return (arr[arr.Length - 1]);
-    }
-
-    public virtual void AddFirst(T x)
-    {
-        if (arr[0] == null)
+        for (int k = 0; k < count; k++)
         {
-            arr[0] = x;
+            if (arr[Cell(k)].Equals(x))
+            {
+                return true;
+            }
         }
-        else
-        {
-            throw new Exception("No space in array.");
-        }
+        return false;
     }
 
-    public virtual void AddLast(T x)
-    {
-        if (arr[arr.Length-1] == null)
-        {
-            arr[arr.Length-1] = x;
-        }
-        else
-        {
-            throw new Exception("No space in array.");
-        }
-    }
-
-    public virtual T RemoveFirst()
-    {
-        T t = arr[0];
-        arr[0] = default(T);
-        return t;
-    }
-
-    public virtual T RemoveLast()
-    {
-        T t = arr[arr.Length-1];
-        arr[arr.Length-1] = default(T);
-        return t;
-    }
-
-    public virtual bool IsContains(T x)
-    {
-        return (arr.Contains(x));
-    }
+    public bool IsEmpty() { return count == 0; }
     
+    protected virtual bool HasRoom(int i)
+    {
+        return i >= 0 && i < arr.Length;
+        
+    }
 }
+
