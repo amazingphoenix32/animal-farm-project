@@ -65,9 +65,16 @@ public class Pig : Animal
         
         while (!Line.IsEmpty())
         {
-                if (Line.Head() is Pig)
+            if (!(Line.Head() is Pig))
+            {
+                PutBack(Line, tempLine);
+                return pigIndex;
+            }
+            
+            if (Line.Head() is Pig)
                 {
                     pigIndex = count;
+                    
                 }
             
             tempLine.Insert(Line.Remove());
@@ -75,18 +82,23 @@ public class Pig : Animal
             
         } 
         
-        //put everything back
-        
+        PutBack(Line, tempLine);
+        return pigIndex;
+
+
+
+
+    }
+
+    public void PutBack<T>(IIasaQueue<T> Line, IIasaQueue<T> tempLine)
+    {
         while (!tempLine.IsEmpty())
         {
             Line.Insert(tempLine.Remove());
             
         }
-        
-        //return the index
-        return pigIndex;
-    }
 
+    }
 
     public override int Legs()
     {
