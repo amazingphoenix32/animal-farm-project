@@ -10,87 +10,29 @@ public class Pig : Animal
     public override void JoinLine(IIasaQueue<Animal> Line)
     {
         ListQueue<Animal> tempLine = new ListQueue<Animal>(new NodeList<Animal>());
-        int lastPig = findLastPigIndex(Line);
-        
-        //In case there are no pigs, pig goes in front
-        if (!(Line.Head() is Pig))
-        {   ListQueue<Animal> kingLine = new ListQueue<Animal>(new NodeList<Animal>());
-            //put da pig in
-            kingLine.Insert(this);
-            for (int i = 0; !Line.IsEmpty(); i++)
-            {
-                kingLine.Insert(Line.Remove());
-            }
-            
-            
-        
-            //put everything back
-
-            while (!kingLine.IsEmpty())
-            {
-                Line.Insert(kingLine.Remove());
-            
-            }
-
-            return;
-        }
-        //shove all the animals into a temporary line and when we reach the last pig we shove our pig in
-        for (int i = 0; !Line.IsEmpty(); i++)
-        {
-            tempLine.Insert(Line.Remove());
-            if (i == lastPig)
-            {
-                tempLine.Insert(this);
-            }
-        }
-        
-        //put everything back
-        
-        while (!tempLine.IsEmpty())
-        {
-            Line.Insert(tempLine.Remove());
-            
-        }
-
-    }
-
-    public int findLastPigIndex(IIasaQueue<Animal> Line)
-    {
-        ListQueue<Animal> tempLine = new ListQueue<Animal>(new NodeList<Animal>());
-        //loop over the entire queue until we find the very last pig and then return where it was
-        
-        
-        int count = 0;
-        int pigIndex = -1;
-        
+        bool inserted = false;
         while (!Line.IsEmpty())
         {
-            if (!(Line.Head() is Pig))
-            {
-                PutBack(Line, tempLine);
-                return pigIndex;
-            }
-            
             if (Line.Head() is Pig)
+            {
+                tempLine.Insert(Line.Remove());
+            }
+            else
+            {
+                if (!inserted)
                 {
-                    pigIndex = count;
-                    
+                    tempLine.Insert(this);
+                    inserted = true;
                 }
-            
-            tempLine.Insert(Line.Remove());
-            count++;
-            
-        } 
-        
+                tempLine.Insert(Line.Remove());
+            }
+        }
+
         PutBack(Line, tempLine);
-        return pigIndex;
-
-
-
-
     }
 
-    public void PutBack<T>(IIasaQueue<T> Line, IIasaQueue<T> tempLine)
+    
+    protected void PutBack<T>(IIasaQueue<T> Line, IIasaQueue<T> tempLine)
     {
         while (!tempLine.IsEmpty())
         {
