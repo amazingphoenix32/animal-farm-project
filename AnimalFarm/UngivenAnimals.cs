@@ -14,7 +14,9 @@ public class Pig : Animal
 
         if (Line.IsEmpty())
         {
-            Line.Insert(this);}
+            Line.Insert(this);
+            inserted = true;
+        }
         while (!Line.IsEmpty())
         {
             if (Line.Head() is Pig)
