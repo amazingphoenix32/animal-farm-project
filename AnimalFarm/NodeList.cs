@@ -66,7 +66,7 @@ public class NodeList<T> : IIasaList<T>
     }
 
 
-    public Node<T> GetLastNode()
+    protected Node<T> GetLastNode()
     {
         if (firstNode == null)
         {
