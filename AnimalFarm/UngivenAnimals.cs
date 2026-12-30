@@ -11,6 +11,10 @@ public class Pig : Animal
     {
         ListQueue<Animal> tempLine = new ListQueue<Animal>(new NodeList<Animal>());
         bool inserted = false;
+
+        if (Line.IsEmpty())
+        {
+            Line.Insert(this);}
         while (!Line.IsEmpty())
         {
             if (Line.Head() is Pig)
@@ -27,6 +31,10 @@ public class Pig : Animal
                 tempLine.Insert(Line.Remove());
             }
         }
+
+        if (!inserted)
+        {
+            tempLine.Insert(this);}
 
         PutBack(Line, tempLine);
     }
