@@ -13,7 +13,7 @@ public class Pig : Animal
         int lastPig = findLastPigIndex(Line);
         
         //In case there are no pigs, pig goes in front
-        if (lastPig == -1)
+        if (!(Line.Head() is Pig))
         {   ListQueue<Animal> kingLine = new ListQueue<Animal>(new NodeList<Animal>());
             //put da pig in
             kingLine.Insert(this);
